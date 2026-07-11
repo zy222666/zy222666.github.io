@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>💕 给最爱的你 💕</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    overflow: hidden;
+    background: #1a0520;
+    font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+}
+
+/* ─── Canvas 背景层 ─── */
+#canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+}
+
+/* ─── 内容层 ─── */
+.content {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.content > * { pointer-events: auto; }
+
+/* ─── 大爱心 ─── */
+.big-heart {
+    font-size: clamp(80px, 20vw, 180px);
+    animation: heartPulse 1.2s ease-in-out infinite;
+    text-shadow: 0 0 40px rgba(255,50,80,0.6), 0 0 80px rgba(255,50,80,0.3);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.big-heart::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 200%; height: 200%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(255,50,100,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes heartPulse {
+    0%   { transform: scale(1); }
+    30%  { transform: scale(1.12); }
+    50%  { transform: scale(0.95); }
+    70%  { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+@keyframes glowPulse {
+    0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.8); }
+    50%      { opacity: 1;   transform: translate(-50%, -50%) scale(1.2); }
+}
+
+/* ─── 名字标题 ─── */
+.name-title {
+    font-size: clamp(32px, 8vw, 64px);
+    font-weight: bold;
+    color: transparent;
+    background: linear-gradient(135deg, #ff6b8a, #ffd700, #ff6b8a);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: gradientShift 3s ease-in-out infinite;
+    text-shadow: none;
+    margin: 5px 0;
+    letter-spacing: 2px;
+}
+
+@keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ─── 表白语 ─── */
+.message {
+    font-size: clamp(18px, 4.5vw, 32px);
+    color: #ffb6c1;
+    margin: 8px 0;
+    padding: 10px 24px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 182, 193, 0.2);
+    animation: fadeInUp 0.6s ease-out;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+.message:active {
+    transform: scale(0.95);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── 底部提示 ─── */
+.hint {
+    position: fixed;
+    bottom: 30px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: rgba(255, 182, 193, 0.4);
+    font-size: clamp(12px, 3vw, 16px);
+    z-index: 1;
+    pointer-events: none;
+    animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 0.4; }
+    50%      { opacity: 0.8; }
+}
+
+/* ─── 小爱心装饰行 ─── */
+.heart-row {
+    display: flex;
+    gap: clamp(8px, 2vw, 20px);
+    margin-top: 15px;
+    font-size: clamp(14px, 3vw, 22px);
+    animation: floatRow 3s ease-in-out infinite;
+}
+
+@keyframes floatRow {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+}
+
+.heart-row span {
+    animation: heartFloat 2s ease-in-out infinite;
+    display: inline-block;
+}
+.heart-row span:nth-child(1) { animation-delay: 0s; }
+.heart-row span:nth-child(2) { animation-delay: 0.3s; }
+.heart-row span:nth-child(3) { animation-delay: 0.6s; }
+.heart-row span:nth-child(4) { animation-delay: 0.9s; }
+.heart-row span:nth-child(5) { animation-delay: 1.2s; }
+
+@keyframes heartFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50%      { transform: translateY(-10px) scale(1.2); }
+}
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div class="content">
+    <div class="big-heart" id="bigHeart">💖</div>
+    <div class="name-title" id="nameTitle">罗喻丹</div>
+    <div class="message" id="message">我喜欢你 ❤</div>
+    <div class="heart-row">
+        <span>💕</span>
+        <span>❤️</span>
+        <span>💗</span>
+        <span>❤️</span>
+        <span>💕</span>
+    </div>
+</div>
+
+<div class="hint">💕 轻触屏幕切换表白语 💕</div>
+
+<script>
+// ─── 表白语列表 ───
+const messages = [
+    "我喜欢你 ❤",
+    "做我女朋友好吗？🥰",
+    "每天想你一万遍 ✨",
+    "你是我最珍贵的宝贝 💎",
+    "我会一直陪着你 🌹",
+    "你是我生命中最美的风景 🌸",
+    "想和你一起看日出日落 🌅",
+    "你是我所有的向往 ✨",
+    "答应我好不好？😊",
+    "😘 最爱你了 ~",
+    "我们在一起吧 💑",
+    "执子之手，与子偕老 🥂",
+    "你是我今生最美的遇见 💕",
+];
+
+let msgIndex = 0;
+
+// ─── Canvas 粒子系统 ───
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+let W, H;
+
+function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+// 爱心粒子
+class HeartParticle {
+    constructor() { this.reset(); }
+    reset() {
+        this.x = Math.random() * W;
+        this.y = H + 50 + Math.random() * 100;
+        this.size = 6 + Math.random() * 20;
+        this.speedY = -(0.5 + Math.random() * 1.5);
+        this.speedX = (Math.random() - 0.5) * 0.6;
+        this.phase = Math.random() * Math.PI * 2;
+        this.alpha = 0.3 + Math.random() * 0.6;
+        this.hue = 330 + Math.random() * 30; // 粉红到红色
+        this.saturation = 70 + Math.random() * 30;
+        this.lightness = 60 + Math.random() * 25;
+    }
+    update() {
+        this.y += this.speedY;
+        this.x += Math.sin(this.phase) * 0.8;
+        this.phase += 0.03;
+        if (this.y < -80) this.reset();
+    }
+    draw() {
+        const s = this.size * 0.5;
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.fillStyle = `hsl(${this.hue}, ${this.saturation}%, ${this.lightness}%)`;
+        ctx.shadowColor = `hsla(${this.hue}, 90%, 70%, 0.4)`;
+        ctx.shadowBlur = 15;
+        
+        // 画心形
+        ctx.beginPath();
+        // 两个半圆顶部
+        ctx.arc(this.x - s*0.6, this.y - s*0.3, s*0.6, 0, Math.PI, true);
+        ctx.arc(this.x + s*0.6, this.y - s*0.3, s*0.6, 0, Math.PI, true);
+        // 三角形底部
+        ctx.lineTo(this.x + s*1.2, this.y + s*0.1);
+        ctx.lineTo(this.x, this.y + s*1.5);
+        ctx.lineTo(this.x - s*1.2, this.y + s*0.1);
+        ctx.closePath();
+        ctx.fill();
+        
+        ctx.restore();
+    }
+}
+
+// 星星粒子
+class Star {
+    constructor() { this.reset(); }
+    reset() {
+        this.x = Math.random() * W;
+        this.y = Math.random() * H;
+        this.size = 1 + Math.random() * 3;
+        this.speedX = (Math.random() - 0.5) * 0.3;
+        this.speedY = (Math.random() - 0.5) * 0.3;
+        this.alpha = Math.random() * 0.8 + 0.2;
+        this.phase = Math.random() * Math.PI * 2;
+        this.hue = Math.random() * 360;
+    }
+    update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.phase += 0.02;
+        if (this.x < -10) this.x = W + 10;
+        if (this.x > W + 10) this.x = -10;
+        if (this.y < -10) this.y = H + 10;
+        if (this.y > H + 10) this.y = -10;
+    }
+    draw() {
+        ctx.save();
+        const a = this.alpha * (0.5 + 0.5 * Math.sin(this.phase));
+        ctx.globalAlpha = a;
+        ctx.fillStyle = `hsl(${this.hue}, 80%, 90%)`;
+        ctx.shadowColor = `hsla(${this.hue}, 80%, 80%, 0.6)`;
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+    }
+}
+
+// 创建粒子
+const hearts = [];
+const stars = [];
+
+for (let i = 0; i < 25; i++) hearts.push(new HeartParticle());
+for (let i = 0; i < 50; i++) stars.push(new Star());
+
+// ─── 渐变色背景 ───
+let bgTime = 0;
+
+function drawBackground() {
+    bgTime += 0.002;
+    const hue1 = 280 + 20 * Math.sin(bgTime * 0.5);
+    const hue2 = 330 + 20 * Math.sin(bgTime * 0.5 + 1);
+    
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, `hsl(${hue1}, 60%, 12%)`);
+    grad.addColorStop(0.3, `hsl(${hue1 + 15}, 55%, 18%)`);
+    grad.addColorStop(0.6, `hsl(${hue2}, 50%, 15%)`);
+    grad.addColorStop(1, `hsl(${hue2 - 10}, 55%, 10%)`);
+    
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+    
+    // 底部微光
+    const glowGrad = ctx.createRadialGradient(W/2, H + 50, 0, W/2, H + 50, H * 0.6);
+    glowGrad.addColorStop(0, `hsla(340, 80%, 40%, 0.1)`);
+    glowGrad.addColorStop(1, 'transparent');
+    ctx.fillStyle = glowGrad;
+    ctx.fillRect(0, 0, W, H);
+}
+
+// ─── 动画循环 ───
+function animate() {
+    drawBackground();
+    
+    stars.forEach(s => { s.update(); s.draw(); });
+    hearts.forEach(h => { h.update(); h.draw(); });
+    
+    requestAnimationFrame(animate);
+}
+animate();
+
+// ─── 点击切换表白语 ───
+document.addEventListener('click', () => {
+    msgIndex = (msgIndex + 1) % messages.length;
+    const el = document.getElementById('message');
+    el.style.animation = 'none';
+    el.offsetHeight; // 触发回流
+    el.style.animation = 'fadeInUp 0.6s ease-out';
+    el.textContent = messages[msgIndex];
+});
+
+document.addEventListener('touchstart', () => {
+    msgIndex = (msgIndex + 1) % messages.length;
+    const el = document.getElementById('message');
+    el.style.animation = 'none';
+    el.offsetHeight;
+    el.style.animation = 'fadeInUp 0.6s ease-out';
+    el.textContent = messages[msgIndex];
+});
+
+// ─── 背景音乐（Web Audio 简单旋律） ───
+let audioCtx = null;
+let isPlaying = false;
+
+function initAudio() {
+    if (audioCtx) return;
+    try {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        playMelody();
+    } catch(e) {}
+}
+
+function playMelody() {
+    if (!audioCtx || isPlaying) return;
+    isPlaying = true;
+    
+    // 简单旋律：两只老虎
+    const notes = [
+        262, 294, 330, 262, 262, 294, 330, 262,
+        330, 349, 392, 330, 349, 392,
+        392, 440, 392, 349, 330, 262,
+        392, 440, 392, 349, 330, 262,
+        262, 196, 262, 262, 196, 262
+    ];
+    const durations = [
+        0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3,
+        0.3, 0.3, 0.6, 0.3, 0.3, 0.6,
+        0.15, 0.15, 0.15, 0.15, 0.3, 0.3,
+        0.15, 0.15, 0.15, 0.15, 0.3, 0.3,
+        0.3, 0.3, 0.6, 0.3, 0.3, 0.6
+    ];
+    
+    let time = audioCtx.currentTime + 0.1;
+    
+    function scheduleNote(freq, dur, startTime) {
+        if (freq <= 0) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.15, startTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, startTime + dur);
+        osc.start(startTime);
+        osc.stop(startTime + dur);
+    }
+    
+    for (let i = 0; i < notes.length; i++) {
+        scheduleNote(notes[i], durations[i], time);
+        time += durations[i];
+    }
+    
+    // 循环
+    setTimeout(() => {
+        isPlaying = false;
+        if (audioCtx) playMelody();
+    }, (time - audioCtx.currentTime) * 1000 + 500);
+}
+
+// 用户首次交互时启动音频
+document.addEventListener('click', initAudio, { once: true });
+document.addEventListener('touchstart', initAudio, { once: true });
+
+// 防止滚动
+document.body.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+</script>
+</body>
+</html>
